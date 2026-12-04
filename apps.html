@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoBingo Apps · Choose your app</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Choose your GoBingo app: GoBingo, GoBingo Admin, GoBingo + Cash Cash, GoBingo Admin + Cash Cash. Windows and Android.">
+  <meta name="theme-color" content="#0a1230">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a1230;
+      --bg2: #0f1a44;
+      --line: rgba(255, 255, 255, .1);
+      --text: #eef2ff;
+      --muted: #aab4d4;
+      --gold: #ffce00;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--text);
+      font-family: Poppins, "Noto Sans Ethiopic", "Segoe UI", Arial, sans-serif; line-height: 1.5;
+      background: radial-gradient(900px 500px at 10% -10%, rgba(47, 107, 255, .38), transparent 60%),
+                  radial-gradient(800px 500px at 100% 0%, rgba(155, 92, 255, .32), transparent 60%),
+                  radial-gradient(700px 400px at 50% 110%, rgba(255, 206, 0, .12), transparent 60%),
+                  linear-gradient(180deg, var(--bg2), var(--bg) 70%);
+      background-color: var(--bg);
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+
+    .top { border-bottom: 1px solid var(--line); background: rgba(10, 18, 48, .6); backdrop-filter: blur(10px); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
+    .brand img { height: 40px; width: auto; background: #fff; border-radius: 10px; padding: 4px 8px; }
+    .phone {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 15px;
+      padding: 9px 16px; border-radius: 999px; background: rgba(31, 191, 117, .14); border: 1px solid rgba(31, 191, 117, .45); color: #b9f5d6;
+    }
+    .phone svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    main { flex: 1; padding: 52px 0 46px; }
+    .title { text-align: center; margin: 0 0 36px; }
+    .title h1 { margin: 0; font-size: clamp(30px, 5vw, 50px); font-weight: 900; letter-spacing: -.5px; line-height: 1.15; }
+    .title h1 span { background: linear-gradient(90deg, #7fb0ff, #c9a4ff, #ffde59); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .title p { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+
+    .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+
+    .app {
+      position: relative; display: flex; flex-direction: column; gap: 16px; padding: 26px; border-radius: 26px;
+      text-decoration: none; overflow: hidden; isolation: isolate;
+      border: 1px solid rgba(255, 255, 255, .14);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .app::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--grad); }
+    .app::after {
+      content: ""; position: absolute; inset: -60%; z-index: -1; pointer-events: none;
+      background: conic-gradient(from 0deg, transparent 0 20%, rgba(255, 255, 255, .10) 25%, transparent 30% 70%, rgba(255, 255, 255, .08) 75%, transparent 80%);
+      animation: spin 16s linear infinite; opacity: 0; transition: opacity .3s;
+    }
+    .app:hover, .app:focus-visible { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(0, 0, 0, .45), 0 0 40px var(--glow); border-color: rgba(255, 255, 255, .35); outline: none; }
+    .app:hover::after, .app:focus-visible::after { opacity: 1; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .app.gb  { --grad: radial-gradient(circle at 20% 0%, #3b7bff, #1338a8 55%, #0a1f6b); --glow: rgba(47, 107, 255, .5); }
+    .app.adm { --grad: radial-gradient(circle at 20% 0%, #1fbf75, #0c6b45 55%, #063a26); --glow: rgba(31, 191, 117, .45); }
+    .app.cc  { --grad: radial-gradient(circle at 20% 0%, #9b5cff, #3b1d66 55%, #160b24); --glow: rgba(255, 206, 0, .45); border-color: rgba(255, 206, 0, .45); }
+    .app.acc { --grad: radial-gradient(circle at 20% 0%, #ff9a3d, #6b2f0c 55%, #2a1206); --glow: rgba(255, 154, 61, .45); border-color: rgba(255, 206, 0, .35); }
+
+    .head { display: flex; align-items: center; gap: 16px; }
+    .icon {
+      flex: 0 0 auto; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); font-size: 36px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+    }
+    .app h2 { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.15; }
+    .app h2 small { display: block; font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, .75); margin-top: 3px; }
+    .badge { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; background: rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .2); }
+    .badge.new { background: var(--gold); color: #241338; border-color: #fff3b0; }
+    .app p.desc { margin: 0; color: rgba(255, 255, 255, .82); font-size: 14.5px; min-height: 44px; }
+    .plats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .plat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .15); }
+    .plat svg { width: 15px; height: 15px; fill: currentColor; }
+    .go {
+      margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 18px; border-radius: 16px; font-weight: 900; font-size: 17px;
+      background: #fff; color: #0a1f6b; box-shadow: 0 10px 24px rgba(0, 0, 0, .3); transition: transform .2s;
+    }
+    .app.adm .go { color: #063a26; }
+    .app.cc .go { background: linear-gradient(180deg, #ffde59, #ffce00 55%, #fda400); color: #241338; }
+    .app.acc .go { background: linear-gradient(180deg, #ffd08a, #ff9a3d 60%, #e5701a); color: #2a1206; }
+    .app:hover .go { transform: scale(1.02); }
+    .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    .help { margin: 34px auto 0; max-width: 760px; text-align: center; color: var(--muted); font-size: 14px; }
+    .help b { color: var(--text); }
+    footer { border-top: 1px solid var(--line); padding: 18px 0; color: var(--muted); font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="apps.html"><img src="assets/logo.png" alt="GoBingo"> <span>GoBingo Apps</span></a>
+      <a class="phone" href="tel:+251945178528"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0945178528</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="title">
+        <h1>Choose your <span>GoBingo app</span></h1>
+        <p>መተግበሪያዎን ይምረጡ · Each app has Windows and Android</p>
+      </div>
+
+      <div class="apps">
+        <a class="app gb" href="index.html">
+          <div class="head">
+            <div class="icon">🎱</div>
+            <div><h2>GoBingo<small>ጎቢንጎ · the bingo app</small></h2><span class="badge">Customer</span></div>
+          </div>
+          <p class="desc">The GoBingo Offline app for shops: bingo cards, patterns and voices.</p>
+          <div class="plats">
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M2 4.5l8.2-1.1v8H2zM11.3 3.2L22 1.7v9.7H11.3zM2 12.5h8.2v8L2 19.4zM11.3 12.5H22v9.8l-10.7-1.5z"/></svg>Windows</span>
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M7.2 3.3l1.2 2A7.4 7.4 0 0 1 12 4.4c1.3 0 2.5.3 3.6.9l1.2-2a.5.5 0 1 1 .9.5l-1.2 2A7 7 0 0 1 19.5 11H4.5a7 7 0 0 1 3-5.2l-1.2-2a.5.5 0 1 1 .9-.5zM4.5 12h15v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/></svg>Android</span>
+          </div>
+          <div class="go">Download GoBingo <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        </a>
+
+        <a class="app adm" href="admin.html">
+          <div class="head">
+            <div class="icon">🛡️</div>
+            <div><h2>GoBingo Admin<small>የአስተዳዳሪ ስሪት · admin version</small></h2><span class="badge">For admins' customers</span></div>
+          </div>
+          <p class="desc">GoBingo showing the admin's own phone numbers everywhere in the app.</p>
+          <div class="plats">
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M2 4.5l8.2-1.1v8H2zM11.3 3.2L22 1.7v9.7H11.3zM2 12.5h8.2v8L2 19.4zM11.3 12.5H22v9.8l-10.7-1.5z"/></svg>Windows</span>
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M7.2 3.3l1.2 2A7.4 7.4 0 0 1 12 4.4c1.3 0 2.5.3 3.6.9l1.2-2a.5.5 0 1 1 .9.5l-1.2 2A7 7 0 0 1 19.5 11H4.5a7 7 0 0 1 3-5.2l-1.2-2a.5.5 0 1 1 .9-.5zM4.5 12h15v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/></svg>Android</span>
+          </div>
+          <div class="go">Download GoBingo Admin <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        </a>
+
+        <a class="app cc" href="cashcash.html">
+          <div class="head">
+            <div class="icon">🏺</div>
+            <div><h2>GoBingo + Cash Cash<small>ቢንጎ እና ሀፒ ካሽ ካሽ</small></h2><span class="badge new">New</span></div>
+          </div>
+          <p class="desc">GoBingo and Happy Cash Cash in one app, each with its own balance.</p>
+          <div class="plats">
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M2 4.5l8.2-1.1v8H2zM11.3 3.2L22 1.7v9.7H11.3zM2 12.5h8.2v8L2 19.4zM11.3 12.5H22v9.8l-10.7-1.5z"/></svg>Windows</span>
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M7.2 3.3l1.2 2A7.4 7.4 0 0 1 12 4.4c1.3 0 2.5.3 3.6.9l1.2-2a.5.5 0 1 1 .9.5l-1.2 2A7 7 0 0 1 19.5 11H4.5a7 7 0 0 1 3-5.2l-1.2-2a.5.5 0 1 1 .9-.5zM4.5 12h15v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/></svg>Android</span>
+          </div>
+          <div class="go">Download GoBingo + Cash Cash <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        </a>
+
+        <a class="app acc" href="admin-cashcash.html">
+          <div class="head">
+            <div class="icon">👑</div>
+            <div><h2>GoBingo Admin + Cash Cash<small>የአስተዳዳሪ ስሪት ከካሽ ካሽ ጋር</small></h2><span class="badge new">New</span></div>
+          </div>
+          <p class="desc">The admin version with Happy Cash Cash: admin phone numbers and both games.</p>
+          <div class="plats">
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M2 4.5l8.2-1.1v8H2zM11.3 3.2L22 1.7v9.7H11.3zM2 12.5h8.2v8L2 19.4zM11.3 12.5H22v9.8l-10.7-1.5z"/></svg>Windows</span>
+            <span class="plat"><svg viewBox="0 0 24 24"><path d="M7.2 3.3l1.2 2A7.4 7.4 0 0 1 12 4.4c1.3 0 2.5.3 3.6.9l1.2-2a.5.5 0 1 1 .9.5l-1.2 2A7 7 0 0 1 19.5 11H4.5a7 7 0 0 1 3-5.2l-1.2-2a.5.5 0 1 1 .9-.5zM4.5 12h15v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/></svg>Android</span>
+          </div>
+          <div class="go">Download Admin + Cash Cash <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        </a>
+      </div>
+
+      <p class="help">Not sure? Most shops use <b>GoBingo</b>. Ask your admin which app to install: each app keeps your balance and games when installed over another.</p>
+    </div>
+  </main>
+
+  <footer>© <span id="year">2026</span> GoBingo</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
